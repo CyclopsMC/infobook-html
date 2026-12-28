@@ -18,7 +18,7 @@
     <dependency>
       <groupId>org.cyclops.cyclopscore</groupId>
       <artifactId>cyclopscore-1.21.1-neoforge</artifactId>
-      <version>1.30.2-1247</version>
+      <version>1.31.1-1409</version>
     </dependency>
   </dependencies>
 
