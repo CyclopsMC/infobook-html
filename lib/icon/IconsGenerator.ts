@@ -628,11 +628,17 @@ export class IconsGenerator {
    * Download the hmc-specifics mod from GitHub Releases into the given mods directory.
    * This avoids relying on HeadlessMC's built-in `-specifics` auto-download which checks
    * the GitHub API without authentication and can hit rate limits.
+   * If the GITHUB_TOKEN environment variable is set, it is used to authenticate the
+   * release lookup, since unauthenticated requests share a low per-IP rate limit.
    */
   public async downloadHmcSpecifics(modsDir: string): Promise<void> {
     process.stdout.write('Downloading hmc-specifics...\n');
     const apiUrl = `https://api.github.com/repos/${IconsGenerator.hmcSpecificsRepo}/releases/latest`;
-    const apiResponse = await fetch(apiUrl);
+    const headers: Record<string, string> = {};
+    if (process.env.GITHUB_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    }
+    const apiResponse = await fetch(apiUrl, { headers });
     if (!apiResponse.ok) {
       throw new Error(`Failed to fetch hmc-specifics release info: ${apiResponse.status} ${apiResponse.statusText}`);
     }
