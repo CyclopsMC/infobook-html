@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v6.1.4"></a>
+## [v6.1.4](https://github.com/CyclopsMC/infobook-html/compare/v6.1.3...v6.1.4) - 2027-01-01
+
+### Fixed
+* [Authenticate hmc-specifics release lookup with GITHUB_TOKEN (#63)](https://github.com/CyclopsMC/infobook-html/commit/54ef424ec8cf19deade710ff4ddf359bdd18ef5e)
+
 <a name="v6.1.2"></a>
 ## [v6.1.2](https://github.com/CyclopsMC/infobook-html/compare/v6.1.1...v6.1.2) - 2026-09-13
 
